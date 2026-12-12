@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alerts>
+    <alert code="ALT-IN-001" severity="HIGH">
+        <city>Chennai</city>
+        <headline>Coastal humidity and heat advisory</headline>
+        <issued_at>2026-12-12T08:00:00</issued_at>
+    </alert>
+    <alert code="ALT-JP-002" severity="MODERATE">
+        <city>Tokyo</city>
+        <headline>Gusty bay winds expected through evening</headline>
+        <issued_at>2026-12-12T09:15:00</issued_at>
+    </alert>
+    <alert code="ALT-BAD-003" severity="INVALID_LEVEL">
+        <city>London</city>
+        <headline>Corrupted severity test record</headline>
+        <issued_at>2026-12-12T10:00:00</issued_at>
+    </alert>
+</alerts>
