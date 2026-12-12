@@ -18,7 +18,7 @@ class BaseExtractor(ABC):
 class CSVCityExtractor(BaseExtractor):
     def __init__(self, filepath: Path) -> None:
         self.filepath = filepath
-    def extract(self) -> list[dit[str, Any]]:
+    def extract(self) -> list[dict[str, Any]]:
         if not self.filepath.exists():
             raise ExtractionError(
                 f"CSV file not found: {self.filepath}"
@@ -56,7 +56,7 @@ class WeatherAPIExtractor(BaseExtractor):
                     "humidity_pct": current.get("relative_humidity_2m"),
                 })
             except requests.RequestException as exc:
-                raise ExceptionError(
+                raise ExtractionError(
                     f"API request failed for {city['city_name']}: {exc}"
                 )from exc
         return readings

@@ -8,7 +8,7 @@ class DataTransformer:
         "LOW", "MODERATE", "HIGH", "EXTREME"
     }
     def __init__(self) -> None:
-        self.error_stack: list[dick[str, Any]] = []
+        self.error_stack: list[dict[str, Any]] = []
     def deduplicate_cities(self, raw_citites: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
         seen_keys: set[tuple[str, str]] = set()
@@ -36,7 +36,7 @@ class DataTransformer:
         queue: deque[dict[str, Any]] = deque(raw_readings)
 
         while queue:
-            record = que.popleft()
+            record = queue.popleft()
             try:
                 temp = float(record["temperature_c"])
                 wind = float(record["winds[eed_kmh]"])
