@@ -1,0 +1,37 @@
+CREATE INDEX
+CREATE INDEX
+    region     | tracked_cities | avg_temp_c | peak_wind_kmh 
+---------------+----------------+------------+---------------
+ South Asia    |              1 |      28.10 |         10.20
+ East Asia     |              1 |      11.00 |          6.60
+ North America |              1 |       3.80 |         14.50
+ Europe        |              1 |       3.20 |          1.40
+(4 rows)
+
+ city_name | temperature_c 
+-----------+---------------
+ Chennai   |         28.10
+(1 row)
+
+ city_name |    region     | temperature_c | region_avg_temp | global_heat_rank 
+-----------+---------------+---------------+-----------------+------------------
+ Tokyo     | East Asia     |         11.00 |           11.00 |                2
+ London    | Europe        |          3.20 |            3.20 |                4
+ New York  | North America |          3.80 |            3.80 |                3
+ Chennai   | South Asia    |         28.10 |           28.10 |                1
+(4 rows)
+
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=13.74..13.76 rows=6 width=46) (actual time=0.010..0.010 rows=1 loops=1)
+   Sort Key: recorded_at DESC
+   Sort Method: quicksort  Memory: 25kB
+   ->  Bitmap Heap Scan on weather_readings  (cost=4.20..13.67 rows=6 width=46) (actual time=0.008..0.008 rows=1 loops=1)
+         Recheck Cond: (city_id = 1)
+         Heap Blocks: exact=1
+         ->  Bitmap Index Scan on idx_readings_city_time  (cost=0.00..4.20 rows=6 width=0) (actual time=0.006..0.006 rows=1 loops=1)
+               Index Cond: (city_id = 1)
+ Planning Time: 0.041 ms
+ Execution Time: 0.021 ms
+(10 rows)
+
