@@ -38,9 +38,9 @@ class WeatherAPIExtractor(BaseExtractor):
         readings: list[dict[str, Any]] = []
         for city in self.cities:
             params = {
-                "latitude" : city["latitude"],
-                "longitude" : city["longitude"],
-                "current" : "temperature_2m, wind_speed_10m, relative_humidity_2m",
+                "latitude": city["latitude"],
+                "longitude": city["longitude"],
+                "current": "temperature_2m,wind_speed_10m,relative_humidity_2m",
             }
             try:
                 response = requests.get(self.BASE_URL, params = params, timeout=10)
